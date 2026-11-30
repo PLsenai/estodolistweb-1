@@ -1,13 +1,12 @@
-
 {% extends "base.html" %}
 {% block title %} Tarefa | EsToDoList {% endblock %}
 {% block content %}
     <main class="max-w-xl mx-auto px-4 py-8">
         {# action: envia os dados para a rota atual (adicionar ou editar) #}
         <form method="post"
-                class="bg-white rounded-xl shadow p-6 space-y-4">
+                class="bg-white rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-indigo-900 p-6 space-y-4">
 
-            <h2 class="text-xl font-bold">
+            <h2 class="text-xl font-bold text-slate-900">
                 {% if 'editar' in request.path %}
                     Editar tarefa
                 {% else %}
@@ -17,7 +16,7 @@
 
             {# Bloco de erros: so aparece se a lista 'erros' tiver algo #}
             {% if erros %}
-                <ul class="bg-red-100 text-red-700 rounded-lg px-4 py-3 space-y-1">
+                <ul class="bg-rose-50 text-rose-700 border border-rose-200 text-sm rounded-lg px-4 py-3 space-y-1">
                 {% for erro in erros %}
                     <li>{{ erro }}</li>
                 {% endfor %}
@@ -25,19 +24,19 @@
             {% endif %}
 
             {# name="nome_tarefa": e o nome que o request.form.get procura no app.py #}
-            <label for="nome_tarefa" class="block font-medium">Nome</label>
+            <label for="nome_tarefa" class="block text-sm font-medium text-slate-700">Nome</label>
             <input type="text" id="nome_tarefa" name="nome_tarefa"
             value="{{ dados.nome_tarefa }}" required
-            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">
+            class="w-full border border-slate-300 rounded-lg p-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
 
-            <label for="descricao" class="block font-medium">Descrição</label>
+            <label for="descricao" class="block text-sm font-medium text-slate-700">Descrição</label>
             <textarea id="descricao" name="descricao" rows="3"
-                class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">{{ dados.descricao or "" }}</textarea>
+                class="w-full border border-slate-300 rounded-lg p-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">{{ dados.descricao or "" }}</textarea>
 
             {# select de categoria: repete as categorias vindas do app.py (CATEGORIAS) #}
-            <label for="categoria" class="block font-medium">Categoria</label>
+            <label for="categoria" class="block text-sm font-medium text-slate-700">Categoria</label>
             <select id="categoria" name="categoria" required
-                class="w-full border rounded-lg p-3 bg-white">
+                class="w-full border border-slate-300 rounded-lg p-3 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                 {% for c in categorias %}
                     <option value="{{ c }}"
                      {% if dados.categoria == c %}selected{% endif %}>
@@ -46,27 +45,27 @@
             </select>
 
             {# input type="date": o navegador mostra um seletor de data #}
-            <label for="data_prazo" class="block font-medium">Data de Prazo</label>
+            <label for="data_prazo" class="block text-sm font-medium text-slate-700">Data de Prazo</label>
             <input type="date" id="data_prazo" name="data_prazo"
             value="{{ dados.data_prazo }}" required
-            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">
+            class="w-full border border-slate-300 rounded-lg p-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
 
             {# select de prioridade: valores ALTA/MEDIA/BAIXA (igual ao banco) #}
-            <label for="prioridade" class="block font-medium">Prioridade</label>
+            <label for="prioridade" class="block text-sm font-medium text-slate-700">Prioridade</label>
             <select id="prioridade" name="prioridade" required
-                class="w-full border rounded-lg p-3 bg-white">
+                class="w-full border border-slate-300 rounded-lg p-3 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                 <option value="ALTA" {% if dados.prioridade == 'ALTA' %}selected{% endif %}>Alta</option>
                 <option value="MEDIA" {% if dados.prioridade == 'MEDIA' %}selected{% endif %}>Média</option>
                 <option value="BAIXA" {% if dados.prioridade == 'BAIXA' %}selected{% endif %}>Baixa</option>
             </select>
 
             {# Botao Salvar e Cancelar #}
-            <div class="flex gap-2">
+            <div class="flex gap-2 pt-1">
                 <button type="submit"
-                    class="flex-1 bg-indigo-600 text-white rounded-lg p-3 font-semibold">
+                    class="flex-1 bg-indigo-900 text-white rounded-lg p-3 font-semibold shadow-sm hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                     Salvar
                 </button>
-                <a href="/" class="flex-1 text-center rounded-lg p-3 bg-slate-200">
+                <a href="/" class="flex-1 text-center rounded-lg p-3 bg-slate-100 text-slate-800 font-medium border border-slate-300 hover:bg-slate-200 transition">
                     Cancelar
                 </a>
             </div>
