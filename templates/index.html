@@ -2,14 +2,13 @@
 {% block title %}Início | EsToDoList{% endblock %}
 
 {% block content %}
-  <main class="max-w-5xl mx-auto px-4 py-6">
+<main class="max-w-5xl mx-auto px-4 py-6">
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-2xl font-bold">Minhas tarefas</h2>
-      {# Link Nova Tarefa: abre o formulario de cadastro (GET /adicionar) #}
-      <a href="/adicionar"
-          class="px-4 py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
-          Nova Tarefa
-      </a>
+        <h2 class="text-2xl font-bold">Minhas tarefas</h2>
+        {# Link Nova Tarefa: abre o formulario de cadastro (GET /adicionar) #}
+        <a href="/adicionar" class="px-4 py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
+            Nova Tarefa
+        </a>
     </div>
     {# 'tarefas' e a lista que o app.py mandou (consultar_tarefas). O for repete pra cada tarefa #}
     <ul class="space-y-3">
@@ -26,15 +25,15 @@
                 </span>
                 <p class="text-sm text-slate-600">{{ tarefa.descricao }}</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 text-sm">
+            <div class="flex flex-wrap items-center gap-3 text-sm">
                 <span class="px-2 py-1 rounded-full bg-slate-100 text-slate-700">
                     {{ tarefa.categoria }}
                 </span>
                 <span class="text-slate-500">
                     {% if tarefa.data_prazo %}
-                        {{ tarefa.data_prazo.strftime("%d/%m/%Y") }}
+                    {{ tarefa.data_prazo.strftime("%d/%m/%Y") }}
                     {% else %}
-                        Sem prazo
+                    Sem prazo
                     {% endif %}
                 </span>
                 <span class="px-2 py-1 rounded-full
@@ -56,7 +55,7 @@
                     {% elif tarefa.status == 'Não realizada' %}
                         bg-slate-200 text-slate-700
                     {% else %}
-                        bg-blue-100 text-blue-700
+                        bg-slate-100 text-slate-600
                     {% endif %}">
                     {{ tarefa.status }}
                 </span>
@@ -65,28 +64,28 @@
                 {# Botao Concluir: so aparece se a tarefa NAO estiver concluida #}
                 {# O form envia (POST) pra rota /concluir com o id da tarefa #}
                 {% if tarefa.status != "Concluída" %}
-                   <form action="/concluir/{{ tarefa.idtarefa }}" method="post"
-                          class="flex-1 sm:flex-none">
-                    <button type="submit"
-                      class="w-full px-4 py-3 rounded-lg bg green-100 text-green-700">
-                      Concluir
+                <form action="/concluir/{{ tarefa.idtarefa }}" method="post" class="flex-1 sm:flex-none">
+                    <button type="submit" class="w-full px-4 py-3 rounded-lg bg-green-100 text-green-700">
+                        Concluir
                     </button>
-                   </form>
+                </form>
                 {% endif %}
-                {# Editar aqui #}
+                <a href="/editar/{{ tarefa.idtarefa }}" class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
+          bg-amber-100 text-amber-800">
+                    Editar
+                </a>
                 {# Link Excluir: leva pra pagina de confirmacao (/excluir/id) #}
-                <a href="/excluir/{{ tarefa.idtarefa }}"
-                    class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
+                <a href="/excluir/{{ tarefa.idtarefa }}" class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
                             bg-red-100 text-red-700">
-                Excluir        
+                    Excluir
                 </a>
             </div>
         </li>
         {% else %}
-            {# lista vazia aqui #}
-            <li class="bg-white rounded-xl shadow p-4 text-slate-500">
-                Nenhuma tarefa cadastrada.
-            </li>
+        {# lista vazia aqui #}
+        <li class="bg-white rounded-xl shadow p-4 text-slate-500">
+            Nenhuma tarefa cadastrada.
+        </li>
         {% endfor %}
     </ul>
     {# contador aqui #}

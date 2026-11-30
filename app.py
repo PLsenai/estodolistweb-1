@@ -11,7 +11,7 @@ app.secret_key = "dssenai"            # chave secreta (necessária pra sessão/f
 
 
 # Dados de acesso do ADMIN (login fixo da aplicação)
-ADMIN_EMAIL = "carloseduardo@gmail.com"
+ADMIN_EMAIL = "pedrolucas@gmail.com"
 ADMIN_SENHA = "123456"
 
 # Função que CONFERE os dados da tarefa e devolve uma lista de erros.
