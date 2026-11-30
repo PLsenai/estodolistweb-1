@@ -115,11 +115,17 @@ def adicionar():
     return redirect("/")
 
 
-# --------------------------------------
-# Tratamento de erro - Código 404
-@app.errorhandler(404)
-def not_found(erro):
-    return render_template("erro404.html"), 404
+# -----------------------------------------
+# Rota para concluir tarefa
+@app.route("/concluir/<int:idtarefa>", methods=["POST"])
+def concluir(idtarefa):
+
+    if concluir_tarefa(idtarefa):
+        flash("Tarefa concluída com sucesso!")
+    else:
+        flash("Não foi possível concluir a tarefa.")
+
+    return redirect("/")
 
 
 # -----------------------------------------
@@ -161,6 +167,13 @@ def editar(idtarefa):
         flash("Não foi possível atualizar a tarefa.")
 
     return redirect("/")
+
+
+# --------------------------------------
+# Tratamento de erro - Código 404
+@app.errorhandler(404)
+def not_found(erro):
+    return render_template("erro404.html"), 404
 
 
 if __name__ == "__main__":
