@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template, request, session, redirect, flash
 from database import consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa
 from datetime import date
@@ -51,6 +50,7 @@ def login():
 @app.route("/logout")
 def logout():
     session.clear()
+    flash("Você saiu do sistema.")
     return redirect("/login")
 
 
@@ -174,6 +174,13 @@ def editar(idtarefa):
 @app.errorhandler(404)
 def not_found(erro):
     return render_template("erro404.html"), 404
+
+
+@app.before_request
+def proteger_rotas():
+    publicas = ("login", "static")
+    if request.endpoint not in publicas and not session.get("login"):
+        return redirect("/login")
 
 
 if __name__ == "__main__":
