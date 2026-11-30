@@ -1,11 +1,20 @@
+
 {% extends "base.html" %}
 {% block title %} Tarefa | EsToDoList {% endblock %}
 {% block content %}
     <main class="max-w-xl mx-auto px-4 py-8">
-        {# action="/adicionar" method="post": ao clicar Salvar, envia os dados pra rota /adicionar #}
-        <form action="/adicionar" method="post"
+        {# action: envia os dados para a rota atual (adicionar ou editar) #}
+        <form method="post"
                 class="bg-white rounded-xl shadow p-6 space-y-4">
-            <h2 class="text-xl font-bold">Nova Tarefa</h2>
+
+            <h2 class="text-xl font-bold">
+                {% if 'editar' in request.path %}
+                    Editar tarefa
+                {% else %}
+                    Nova tarefa
+                {% endif %}
+            </h2>
+
             {# Bloco de erros: so aparece se a lista 'erros' tiver algo #}
             {% if erros %}
                 <ul class="bg-red-100 text-red-700 rounded-lg px-4 py-3 space-y-1">
@@ -51,16 +60,16 @@
                 <option value="BAIXA" {% if dados.prioridade == 'BAIXA' %}selected{% endif %}>Baixa</option>
             </select>
 
-        {# Botao Salvar (type="submit" ENVIA o form) e Cancelar (link so VOLTA) #}
-        <div class="flex gap-2">
-            <button type="submit"
-                class="flex-1 bg-indigo-600 text-white rounded-lg p-3 font-semibold">
-                Salvar
-            </button>
-            <a href="/" class="flex-1 text-center rounded-lg p-3 bg-slate-200">
-            Cancelar
-            </a>
-        </div>
+            {# Botao Salvar e Cancelar #}
+            <div class="flex gap-2">
+                <button type="submit"
+                    class="flex-1 bg-indigo-600 text-white rounded-lg p-3 font-semibold">
+                    Salvar
+                </button>
+                <a href="/" class="flex-1 text-center rounded-lg p-3 bg-slate-200">
+                    Cancelar
+                </a>
+            </div>
         </form>
     </main>
 {% endblock %}
