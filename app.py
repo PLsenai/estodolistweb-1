@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, session, redirect, flash
+
+from flask import Flask, render_template, render_template_string, request, session, redirect, flash
 from database import consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa
 from datetime import date
 
@@ -50,7 +51,6 @@ def login():
 @app.route("/logout")
 def logout():
     session.clear()
-    flash("Você saiu do sistema.")
     return redirect("/login")
 
 
@@ -90,7 +90,8 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade,
 def adicionar():
 
     if request.method == "GET":
-        return render_template("formulario.html", categorias=CATEGORIAS, dados={}, erros=[])
+        return render_template("formulario.html",
+                               categorias=CATEGORIAS, dados={}, erros=[])
 
     # POST: ler o que veio do formulário
     nome_tarefa = request.form.get("nome_tarefa", "").strip()
@@ -107,7 +108,8 @@ def adicionar():
         return render_template("formulario.html", categorias=CATEGORIAS,
                                dados=request.form, erros=erros)
 
-    if inserir_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade):
+    if inserir_tarefa(nome_tarefa, descricao, categoria,
+                      data_prazo, prioridade):
         flash("Tarefa adicionada com sucesso!")
     else:
         flash("Não foi possível salvar. Confira a conexão com o banco.")
@@ -147,8 +149,10 @@ def editar(idtarefa):
     nome_tarefa = nome_tarefa or tarefa["nome_tarefa"]
     descricao = request.form.get("descricao", "").strip()
     categoria = request.form.get("categoria", "").strip()
-    prazo_atual = tarefa["data_prazo"].isoformat()
+
+    prazo_atual = tarefa["data_prazo"].isoformat() if tarefa["data_prazo"] else ""
     data_prazo = request.form.get("data_prazo", "") or prazo_atual
+
     prioridade = request.form.get("prioridade", "")
 
     # Passo 6: validar os campos
@@ -169,18 +173,63 @@ def editar(idtarefa):
     return redirect("/")
 
 
+# -----------------------------------------
+# Rota para excluir tarefa
+@app.route("/excluir/<int:idtarefa>", methods=["GET", "POST"])
+def excluir(idtarefa):
+
+    tarefa = buscar_tarefa(idtarefa)
+
+    if tarefa is None:
+        flash("Tarefa não encontrada.")
+        return redirect("/")
+
+    if request.method == "GET":
+        return render_template_string("""
+            <!DOCTYPE html>
+            <html lang="pt-br">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Excluir tarefa | EsToDoList</title>
+                <script src="https://cdn.tailwindcss.com"></script>
+            </head>
+            <body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+                <div class="bg-white rounded-xl shadow p-6 max-w-md w-full space-y-4">
+                    <h2 class="text-xl font-bold">Excluir tarefa</h2>
+                    <p>Tem certeza que deseja excluir esta tarefa?</p>
+                    <p class="font-semibold">{{ tarefa.nome_tarefa }}</p>
+
+                    <form method="post" class="flex gap-2">
+                        <button type="submit"
+                            class="flex-1 bg-red-600 text-white rounded-lg p-3 font-semibold">
+                            Confirmar exclusão
+                        </button>
+
+                        <a href="/"
+                            class="flex-1 text-center rounded-lg p-3 bg-slate-200">
+                            Cancelar
+                        </a>
+                    </form>
+                </div>
+            </body>
+            </html>
+        """, tarefa=tarefa)
+
+    # POST: excluir a tarefa do banco
+    if apagar_tarefa(idtarefa):
+        flash("Tarefa excluída.")
+    else:
+        flash("Não foi possível excluir a tarefa.")
+
+    return redirect("/")
+
+
 # --------------------------------------
 # Tratamento de erro - Código 404
 @app.errorhandler(404)
 def not_found(erro):
     return render_template("erro404.html"), 404
-
-
-@app.before_request
-def proteger_rotas():
-    publicas = ("login", "static")
-    if request.endpoint not in publicas and not session.get("login"):
-        return redirect("/login")
 
 
 if __name__ == "__main__":
