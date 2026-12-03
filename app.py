@@ -1,6 +1,6 @@
 
 from flask import Flask, render_template, render_template_string, request, session, redirect, flash
-from database import consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa
+from database import consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa
 from datetime import date
 
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
@@ -223,6 +223,21 @@ def excluir(idtarefa):
         flash("Não foi possível excluir a tarefa.")
 
     return redirect("/")
+
+
+
+# -----------------------------------------
+# Rota para reabrir tarefa
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+
+    if reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta com sucesso!")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
+
+    return redirect("/")
+
 
 
 # --------------------------------------
